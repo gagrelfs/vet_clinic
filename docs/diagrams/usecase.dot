@@ -1,0 +1,30 @@
+digraph usecase {
+  rankdir=LR; nodesep=0.28; ranksep=2.4; splines=line; dpi=170; newrank=true;
+  graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3];
+  node  [fontname="DejaVu Sans", fontsize=10, color="#33546B"];
+  edge  [color="#33546B", arrowhead=none];
+
+  node [shape=box, style="filled", fillcolor="#FFF4DC", color="#8A6A1E", margin="0.25,0.18"];
+  rec [label="«actor»\nReceptionist"];
+  vet [label="«actor»\nVeterinarian"];
+  adm [label="«actor»\nAdministrator"];
+
+  subgraph cluster_sys { label="Veterinary clinic system"; fontname="DejaVu Sans"; style=rounded; color="#7A9BB5";
+    node [shape=ellipse, style=filled, fillcolor="#F4F8FB", color="#33546B", margin="0.15,0.08"];
+    uc_login   [label="Sign in"];
+    uc_owners  [label="Manage owners"];
+    uc_animals [label="Manage animals"];
+    uc_visits  [label="Schedule and edit visits"];
+    uc_vacc    [label="Record vaccinations"];
+    uc_search  [label="Search and filter records"];
+    uc_report  [label="View reports / export CSV"];
+    uc_remind  [label="Receive vaccination reminders"];
+    uc_delete  [label="Delete records"];
+  }
+
+  rec -> uc_login; rec -> uc_owners; rec -> uc_animals; rec -> uc_visits; rec -> uc_search; rec -> uc_remind;
+  vet -> uc_login; vet -> uc_animals; vet -> uc_visits; vet -> uc_vacc; vet -> uc_search; vet -> uc_report; vet -> uc_remind;
+  adm -> uc_login; adm -> uc_owners; adm -> uc_animals; adm -> uc_visits; adm -> uc_vacc; adm -> uc_search; adm -> uc_report; adm -> uc_remind; adm -> uc_delete;
+
+  { rank=same; rec; vet; adm; }
+}

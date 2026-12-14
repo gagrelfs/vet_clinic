@@ -1,0 +1,18 @@
+digraph animals {
+  rankdir=BT; nodesep=0.35; ranksep=0.8; splines=true; dpi=170;
+  graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3];
+  node  [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#F4F8FB", color="#33546B"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#33546B"];
+
+  Animal [fillcolor="#DCEBF5", label="{«abstract»\nAnimal|- id : int\l- name : String\l- birthDate : LocalDate\l- weightKg : double\l- microchip : String\l- ownerId : int\l|+ getSpecies() : Species \{abstract\}\l+ getVaccinationIntervalDays() : int \{abstract\}\l+ getRequiredVaccines() : List\<String\> \{abstract\}\l+ calculateExamFee() : BigDecimal \{abstract\}\l+ getCareNotes() : String \{abstract\}\l+ calculateNextVaccinationDate(date) : LocalDate\l+ getAgeYears() : int\l+ final setters with validation\l}"];
+  Dog  [label="{Dog|interval = 365 days\lvaccines: Rabies, DHPP\lfee = 30 EUR\l(40 EUR if over 25 kg)\l}"];
+  Cat  [label="{Cat|interval = 365 days\lvaccines: Rabies, FVRCP\lfee = 25 EUR\l}"];
+  Bird [label="{Bird|interval = 180 days\lvaccines: Polyomavirus\lfee = 20 EUR\l}"];
+  Dog -> Animal [arrowhead=empty]; Cat -> Animal [arrowhead=empty]; Bird -> Animal [arrowhead=empty];
+
+  AnimalFactory [label="{AnimalFactory|+ create(species, id, name, birthDate,\l   weightKg, microchip, ownerId) : Animal\l}"];
+  AnimalFactory -> Animal [style=dashed, arrowhead=open, label=" «creates»"];
+
+  Species [fillcolor="#FFF4DC", color="#8A6A1E", label="{«enumeration»\nSpecies|DOG\lCAT\lBIRD\l}"];
+  Animal -> Species [style=dashed, arrowhead=open, label=" species"];
+}

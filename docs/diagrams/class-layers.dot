@@ -1,0 +1,41 @@
+digraph repos {
+  rankdir=LR; nodesep=0.2; ranksep=0.45; splines=true; dpi=170;
+  graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3];
+  node  [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#F4F8FB", color="#33546B"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#33546B"];
+
+  Repository [fillcolor="#FFF4DC", color="#8A6A1E", label="{«interface»\nRepository\<T\>|+ save(T) : T\l+ delete(int)\l+ findById(int)\l+ findAll()\l}"];
+  node [fillcolor="#FFF4DC", color="#8A6A1E"];
+  OwnerRepository [label="«interface»\nOwnerRepository"];
+  AnimalRepository [label="«interface»\nAnimalRepository"];
+  UserRepository [label="«interface»\nUserRepository"];
+  VisitRepository [label="«interface»\nVisitRepository"];
+  VaccinationRepository [label="«interface»\nVaccinationRepository"];
+  ReportRepository [label="«interface»\nReportRepository"];
+  node [fillcolor="#F4F8FB", color="#33546B"];
+  SqliteOwnerRepository; SqliteAnimalRepository; SqliteUserRepository;
+  SqliteVisitRepository; SqliteVaccinationRepository; SqliteReportRepository;
+  JdbcSupport [fillcolor="#DCEBF5", label="{«abstract»\nJdbcSupport|# execute(SqlFunction)\l# like(text)\l# lastInsertId(conn)\l}"];
+  Database    [fillcolor="#DCEBF5", label="{Database|+ open()\l+ initSchema()\l}"];
+
+  Repository -> OwnerRepository [dir=back, arrowtail=empty];
+  Repository -> AnimalRepository [dir=back, arrowtail=empty];
+  Repository -> UserRepository [dir=back, arrowtail=empty];
+  Repository -> VisitRepository [dir=back, arrowtail=empty];
+  Repository -> VaccinationRepository [dir=back, arrowtail=empty];
+
+  OwnerRepository -> SqliteOwnerRepository [dir=back, arrowtail=empty, style=dashed];
+  AnimalRepository -> SqliteAnimalRepository [dir=back, arrowtail=empty, style=dashed];
+  UserRepository -> SqliteUserRepository [dir=back, arrowtail=empty, style=dashed];
+  VisitRepository -> SqliteVisitRepository [dir=back, arrowtail=empty, style=dashed];
+  VaccinationRepository -> SqliteVaccinationRepository [dir=back, arrowtail=empty, style=dashed];
+  ReportRepository -> SqliteReportRepository [dir=back, arrowtail=empty, style=dashed];
+
+  SqliteOwnerRepository -> JdbcSupport [arrowhead=empty];
+  SqliteAnimalRepository -> JdbcSupport [arrowhead=empty];
+  SqliteUserRepository -> JdbcSupport [arrowhead=empty];
+  SqliteVisitRepository -> JdbcSupport [arrowhead=empty];
+  SqliteVaccinationRepository -> JdbcSupport [arrowhead=empty];
+  SqliteReportRepository -> JdbcSupport [arrowhead=empty];
+  JdbcSupport -> Database [arrowhead=open, label="uses"];
+}

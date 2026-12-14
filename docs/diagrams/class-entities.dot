@@ -1,0 +1,22 @@
+digraph entities {
+  rankdir=LR; nodesep=0.35; ranksep=0.9; splines=true; dpi=170;
+  graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3];
+  node  [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#F4F8FB", color="#33546B"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#33546B", arrowhead=none, labeldistance=1.6];
+
+  Owner [label="{Owner|- id : int\l- fullName : String\l- phone : String\l- email : String\l- address : String\l}"];
+  Animal [fillcolor="#DCEBF5", label="{«abstract»\nAnimal|- id : int\l- name : String\l- birthDate : LocalDate\l- weightKg : double\l- microchip : String\l|Dog, Cat, Bird\l}"];
+  Visit [label="{Visit|- id : int\l- visitTime : LocalDateTime\l- reason : String\l- diagnosis : String\l- price : BigDecimal\l- status : VisitStatus\l}"];
+  Vaccination [label="{Vaccination|- id : int\l- vaccineName : String\l- dateGiven : LocalDate\l- nextDue : LocalDate\l|+ daysUntilDue(today) : long\l}"];
+  User [label="{User|- id : int\l- username : String\l- passwordHash : String\l- salt : String\l- fullName : String\l- role : Role\l}"];
+
+
+  Owner -> Animal [taillabel="1", headlabel="0..*", label="owns"];
+  Animal -> Visit [taillabel="1", headlabel="0..*", label="has"];
+  Animal -> Vaccination [taillabel="1", headlabel="0..*", label="receives"];
+  User -> Visit [taillabel="1", headlabel="0..*", label="handles (VET)"];
+  User -> Vaccination [taillabel="1", headlabel="0..*", label="gives (VET)"];
+
+  { rank=same; Visit; Vaccination; }
+  { rank=same; Animal; User; }
+}

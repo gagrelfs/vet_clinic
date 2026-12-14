@@ -1,0 +1,63 @@
+digraph er {
+  rankdir=LR; nodesep=0.5; ranksep=1.1; splines=true; dpi=170;
+  graph [fontname="DejaVu Sans", bgcolor="white", pad=0.3];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#33546B", dir=both, arrowtail=tee, arrowhead=crowodot];
+
+  users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#F4F8FB" color="#33546B">
+    <tr><td bgcolor="#33546B" colspan="4"><font color="white"><b>users</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">INTEGER</td><td></td></tr>
+    <tr><td><b>UQ</b></td><td align="left">username</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">password_hash</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">salt</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">full_name</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">role</td><td align="left">TEXT, CHECK</td><td>NN</td></tr></table>>];
+
+  owners [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#F4F8FB" color="#33546B">
+    <tr><td bgcolor="#33546B" colspan="4"><font color="white"><b>owners</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">INTEGER</td><td></td></tr>
+    <tr><td></td><td align="left">full_name</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">phone</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">email</td><td align="left">TEXT</td><td></td></tr>
+    <tr><td></td><td align="left">address</td><td align="left">TEXT</td><td></td></tr></table>>];
+
+  animals [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#F4F8FB" color="#33546B">
+    <tr><td bgcolor="#33546B" colspan="4"><font color="white"><b>animals</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">INTEGER</td><td></td></tr>
+    <tr><td></td><td align="left">species</td><td align="left">TEXT, CHECK</td><td>NN</td></tr>
+    <tr><td></td><td align="left">name</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">birth_date</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">weight_kg</td><td align="left">REAL, CHECK &gt; 0</td><td>NN</td></tr>
+    <tr><td><b>UQ</b></td><td align="left">microchip</td><td align="left">TEXT</td><td></td></tr>
+    <tr><td><b>FK</b></td><td align="left">owner_id</td><td align="left">INTEGER</td><td>NN</td></tr></table>>];
+
+  visits [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#F4F8FB" color="#33546B">
+    <tr><td bgcolor="#33546B" colspan="4"><font color="white"><b>visits</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">INTEGER</td><td></td></tr>
+    <tr><td><b>FK</b></td><td align="left">animal_id</td><td align="left">INTEGER</td><td>NN</td></tr>
+    <tr><td><b>FK</b></td><td align="left">vet_id</td><td align="left">INTEGER</td><td>NN</td></tr>
+    <tr><td></td><td align="left">visit_time</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">reason</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">diagnosis</td><td align="left">TEXT</td><td></td></tr>
+    <tr><td></td><td align="left">price</td><td align="left">REAL, CHECK &gt;= 0</td><td>NN</td></tr>
+    <tr><td></td><td align="left">status</td><td align="left">TEXT, CHECK</td><td>NN</td></tr></table>>];
+
+  vaccinations [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#F4F8FB" color="#33546B">
+    <tr><td bgcolor="#33546B" colspan="4"><font color="white"><b>vaccinations</b></font></td></tr>
+    <tr><td><b>PK</b></td><td align="left">id</td><td align="left">INTEGER</td><td></td></tr>
+    <tr><td><b>FK</b></td><td align="left">animal_id</td><td align="left">INTEGER</td><td>NN</td></tr>
+    <tr><td><b>FK</b></td><td align="left">vet_id</td><td align="left">INTEGER</td><td>NN</td></tr>
+    <tr><td></td><td align="left">vaccine_name</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">date_given</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td></td><td align="left">next_due</td><td align="left">TEXT</td><td>NN</td></tr>
+    <tr><td colspan="4" align="left">UQ (animal_id, vaccine_name, date_given)</td></tr></table>>];
+
+  owners -> animals [label="owns"];
+  animals -> visits [label="has"];
+  animals -> vaccinations [label="receives"];
+  users -> visits [label="handles"];
+  users -> vaccinations [label="gives"];
+
+  { rank=same; owners; users; }
+  { rank=same; visits; vaccinations; }
+}
